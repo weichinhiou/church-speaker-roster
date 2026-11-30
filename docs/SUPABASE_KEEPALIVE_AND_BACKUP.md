@@ -43,6 +43,13 @@
 - 排班表的資料表放在 `community-facility-manager` 專案（KSVGH 組織）裡，不是專屬專案；若該專案內沒有其他東西在使用，活動量主要只剩排班表。
 - 還原後 Postgres 版本為 17.11（另一專案為 17.6），還原是否因版本升級而變慢：未確認。
 
+### 處理：開 Supabase 支援單（2026-11-30 22:57，Jean 同意送出）
+
+- 網路案例（[supabase discussions #46522](https://github.com/orgs/supabase/discussions/46522)）：還原後卡 `Coming up` 不少見，等待從數小時到 3～5 天不等；免費方案沒有 SLA，自己沒有可操作的修法，只能等或開支援單。建議不要重複按 Restart／Pause。
+- 支援單內容：類型 `Database unresponsive`、嚴重度 `High`、標題 `Pause/Restore stuck: project stuck on "Coming up" after unpause`，內文附專案 ref、時間線、Postgres 無 log、Realtime 逾時、網址解析不到、版本 17.11、已試過只等待未重按。
+- **保留**「Allow support access to your project」（Jean 決定）：支援人員與 AI 診斷可進專案查問題，也看得到排班表人名；沒選關閉，因為會讓他們能查的東西變少、修復可能更慢。
+- 已驗證：頁面顯示「Support request sent」，回覆寄到 Supabase 帳號登記的信箱。沒驗證：工單編號（頁面未顯示），以及回覆時間。
+
 ### 沒驗證／待辦
 
 - 這次還原何時完成、資料是否完整（完成後要比對筆數與最近一次本機備份）。
